@@ -1,0 +1,31 @@
+<nav class="navbar">
+  <div class="navbar-logo">
+    <img src="assets/6717bbd84bc009b855db3659_10.png" alt="GEN AI Logo" class="logo" />
+    <!-- Optional text next to logo -->
+    <h2>GEN AI TRAINING</h2>
+  </div>
+
+  <ul class="navbar-links">
+    <li [class.active]="router.url === '/'">
+      <a routerLink="/">Home</a>
+    </li>
+     <li [class.active]="router.url === '/dashboard'">
+      <a routerLink="/dashboard">Dashboard</a>
+    </li>
+    <li [class.active]="router.url === '/training'">
+      <a routerLink="/training">Training</a>
+    </li>
+    <li [class.active]="router.url === '/about'">
+      <a routerLink="/about">About</a>
+    </li>
+    <li [class.active]="router.url === '/contact'">
+      <a routerLink="/contact">Contact</a>
+    </li>
+    <li [class.active]="router.url === '/login'">
+      <a routerLink="/login">Login</a>
+    </li>
+    <li [class.active]="router.url === '/register'">
+      <a routerLink="/register">Register</a>
+    </li>
+  </ul>
+</nav>

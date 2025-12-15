@@ -1,0 +1,52 @@
+<!-- <div class="d-flex flex-column justify-content-center align-items-center vh-100 text-center">
+  <i class="bi bi-journal-bookmark" style="font-size: 4rem; color: #198754; margin-bottom: 1rem;"></i>
+  <p class="fs-4 fw-semibold text-dark">Training Work in Progress</p>
+</div> -->
+<!-- Course selection buttons -->
+<!-- Course selection cards with icons -->
+<div class="container my-4">
+
+  <!-- Course Cards -->
+  <div class="course-cards">
+    <div *ngFor="let course of courses"
+         class="course-card"
+         [class.selected]="selectedCourse?.id === course.id"
+         (click)="selectCourse(course.id)">
+      <i class="bi {{ course.icon }} course-icon"></i>
+      <span>{{ course.name }}</span>
+    </div>
+  </div>
+
+  <!-- Selected Course Details -->
+  <div class="training-section mt-4" *ngIf="selectedCourse">
+    <h2 class="text-primary fw-bold">
+      <i class="bi {{ selectedCourse.icon }} me-2"></i>
+      {{ selectedCourse.name }}
+    </h2>
+    <p class="text-muted">{{ selectedCourse.description }}</p>
+
+    <div class="weeks-grid mt-3">
+      <div class="week-card" *ngFor="let week of selectedCourse.weeks">
+        <h4>{{ week.title }}</h4>
+        <ul>
+          <li *ngFor="let concept of week.concepts">{{ concept }}</li>
+        </ul>
+        <div class="progress">
+          <div class="progress-bar"
+               role="progressbar"
+               [style.width.%]="week.completion"
+               [style.background-color]="getProgressColor(week.completion)">
+            {{ week.completion }}%
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Course Selected -->
+  <div *ngIf="!selectedCourse" class="text-center mt-5">
+    <i class="bi bi-journal-bookmark" style="font-size: 3rem; color: #0d6efd;"></i>
+    <p class="fs-5 fw-semibold mt-2 text-secondary">Please select a course to view details!</p>
+  </div>
+
+</div>

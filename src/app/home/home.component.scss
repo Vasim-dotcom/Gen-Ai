@@ -1,0 +1,319 @@
+/* =========================
+   Banner Section (Hero)
+========================= */
+.home-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 100px 60px;
+  color: #fff;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(106, 17, 203, 0.8), rgba(37, 117, 252, 0.8)),
+              url('../../assets/1697805163221.png') center/cover no-repeat;
+
+  .banner-content {
+    max-width: 600px;
+    z-index: 2;
+    animation: fadeIn 1.5s ease forwards;
+
+    h1 {
+      font-size: 3.2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      animation: fadeInDown 1s ease forwards;
+    }
+
+    p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      color: #f1f1f1;
+      animation: fadeInUp 1.2s ease forwards;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: #ff6f61;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s ease;
+
+      &:hover {
+        background-color: #ff3b2e;
+        transform: translateY(-3px);
+      }
+    }
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 1;
+  }
+}
+
+/* =========================
+   Technologies Section
+========================= */
+.technologies-section {
+  position: relative;
+  padding: 80px 0;
+  background: #f7f7f7;
+  overflow: hidden;
+
+  h2 {
+    font-size: 2.5rem;
+    color: #333;
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .tech-card {
+    background: #fff;
+    width: 200px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    transition: all 0.4s ease;
+    animation: floatUpDown 3.5s ease-in-out infinite;
+    z-index: 2;
+    position: relative;
+
+    i {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    h5 {
+      margin-top: 15px;
+      font-size: 1.1rem;
+      color: #222;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-top: 10px;
+    }
+
+    &:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 3;
+
+      i {
+        transform: rotate(10deg) scale(1.1);
+      }
+    }
+  }
+
+  /* Floating Animation */
+  @keyframes floatUpDown {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Marquee Effect */
+  .tech-marquee {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: #fff;
+    font-size: 1rem;
+    padding: 8px 0;
+    z-index: 1;
+
+    span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeScroll 25s linear infinite;
+    }
+  }
+
+  @keyframes marqueeScroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+/* =========================
+   Courses Section
+========================= */
+.courses-section {
+  padding: 60px 20px;
+  background-color: #f7f7f7;
+
+  h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5rem;
+    color: #333;
+  }
+
+  .courses-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+
+    .course-card {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-10px);
+      }
+
+      img {
+        width: 200px;
+        border-radius: 10px;
+        animation: fadeInLeft 1s ease forwards;
+      }
+
+      .course-info {
+        h3 {
+          font-size: 1.8rem;
+          margin-bottom: 10px;
+        }
+
+        p {
+          font-size: 1rem;
+          color: #555;
+        }
+      }
+
+      &.reverse {
+        flex-direction: row-reverse;
+
+        img {
+          animation: fadeInRight 1s ease forwards;
+        }
+      }
+    }
+  }
+}
+
+/* =========================
+   Footer
+========================= */
+.footer {
+  text-align: center;
+  padding: 2rem 0;
+  background-color: #111;
+  color: #fff;
+
+  p {
+    margin: 5px 0;
+  }
+}
+
+/* =========================
+   Animations
+========================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* =========================
+   Responsive Design
+========================= */
+@media (max-width: 992px) {
+  .home-banner {
+    padding: 80px 20px;
+    text-align: center;
+    justify-content: center;
+
+    .banner-content {
+      max-width: 100%;
+
+      h1 { font-size: 2.5rem; }
+      p { font-size: 1.1rem; }
+      .btn { padding: 10px 25px; }
+    }
+  }
+
+  .courses-grid .course-card {
+    flex-direction: column !important;
+
+    img {
+      width: 100%;
+      max-width: 300px;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .home-banner {
+    padding: 60px 15px;
+
+    .banner-content {
+      h1 { font-size: 2rem; }
+      p { font-size: 1rem; }
+      .btn { padding: 8px 20px; }
+    }
+  }
+
+  .technologies-section .tech-card {
+    width: 160px;
+    padding: 20px;
+  }
+}

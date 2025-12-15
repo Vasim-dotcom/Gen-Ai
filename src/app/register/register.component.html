@@ -1,0 +1,86 @@
+<div class="container d-flex justify-content-between align-items-center min-vh-100 py-5">
+
+  <!-- Left Banner Text -->
+<div class="welcome-banner fade-in-left text-start col-lg-6">
+  <h1 class="glow-text mb-3">Welcome to Gen-AI Training</h1>
+  <p class="subtitle">Unlock Your AI Potential – Learn, Train, and Build with Gen-AI!</p>
+</div>
+
+  <!-- Registration Card -->
+  <div class="col-md-6 col-lg-5 fade-in-right">
+    <div class="card shadow-lg border-0 rounded-4">
+
+      <!-- Card Header -->
+      <div class="card-header text-center py-3 rounded-top-4">
+        <h4 class="mb-0" >
+          <i class="bi bi-cpu me-2"></i>Registration 
+        </h4>
+      </div>
+
+      <!-- Card Body -->
+      <div class="card-body p-4">
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+          <!-- Full Name -->
+          <div class="form-floating position-relative mb-3">
+            <input
+              type="text"
+              id="fullName"
+              formControlName="fullName"
+              class="form-control ps-5"
+              placeholder="Full Name"
+              [ngClass]="{'is-invalid': submitted && f['fullName'].errors}"
+            />
+            <label for="fullName"></label>
+            <i class="bi bi-person-fill input-icon"></i>
+            <div class="invalid-feedback" *ngIf="submitted && f['fullName'].errors">
+              <div *ngIf="f['fullName'].errors?.['required']">Full Name is required.</div>
+              <div *ngIf="f['fullName'].errors?.['minlength']">Minimum 3 characters required.</div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-floating position-relative mb-3">
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-control ps-5"
+              placeholder="Email"
+              [ngClass]="{'is-invalid': submitted && f['email'].errors}"
+            />
+            <label for="email"></label>
+            <i class="bi bi-envelope-fill input-icon"></i>
+            <div class="invalid-feedback" *ngIf="submitted && f['email'].errors">
+              <div *ngIf="f['email'].errors?.['required']">Email is required.</div>
+              <div *ngIf="f['email'].errors?.['email']">Enter a valid email address.</div>
+            </div>
+          </div>
+
+          <!-- Mobile -->
+          <div class="form-floating position-relative mb-3">
+            <input
+              type="tel"
+              id="mobile"
+              formControlName="mobile"
+              class="form-control ps-5"
+              placeholder="Mobile Number"
+              [ngClass]="{'is-invalid': submitted && f['mobile'].errors}"
+            />
+            <label for="mobile"></label>
+            <i class="bi bi-telephone-fill input-icon"></i>
+            <div class="invalid-feedback" *ngIf="submitted && f['mobile'].errors">
+              <div *ngIf="f['mobile'].errors?.['required']">Mobile Number is required.</div>
+              <div *ngIf="f['mobile'].errors?.['pattern']">Enter a valid mobile number.</div>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-primary w-100 py-2 mt-3 glow-btn">
+            <i class="bi bi-robot me-2"></i>Register
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

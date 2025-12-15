@@ -1,0 +1,255 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  position: relative;
+  padding-left: 60%;
+  background:
+    linear-gradient(135deg, rgba(31, 31, 45, 0.85) 0%, rgba(70, 80, 100, 0.5) 100%),
+    url('/assets/abstract-blue-gradient-background-with-thin-white-connected-lines_1174990-199913.jpg') no-repeat center center fixed;
+  background-size: cover;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+/* === Floating particle effect === */
+:host::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(0, 160, 255, 0.08) 10%, transparent 10%) 0 0 / 20px 20px;
+  animation: floatDots 15s linear infinite;
+  opacity: 0.25;
+  z-index: 1;
+}
+
+@keyframes floatDots {
+  0% { background-position: 0 0; }
+  100% { background-position: 100px 100px; }
+}
+
+/* === Welcome Banner === */
+.welcome-banner {
+  position: absolute;
+  right: 56%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  z-index: 2;
+  animation: fadeInUp 1.5s ease forwards, floatText 6s ease-in-out infinite alternate;
+}
+
+.welcome-banner h1.glow-text {
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-left: 198px;
+  background: linear-gradient(90deg, #ffffff, #cfd8dc, #80d8ff, #42a5f5, #ffffff);
+  background-size: 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 6s ease infinite;
+  text-shadow: 0 0 20px rgba(180, 220, 255, 0.4);
+}
+
+/* Fix Chrome Autofill padding */
+.form-floating input:-webkit-autofill {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  -webkit-box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.1) inset;
+  -webkit-text-fill-color: #0e0c0c;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+
+.welcome-banner .subtitle {
+  font-size: 1.2rem;
+  font-weight: 500;
+   margin-left: 198px;
+  color: #e3f2fd;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+/* === Register Form Label (Aligned & Clean) === */
+.form-floating label {
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.85rem;
+  transition: 0.3s ease;
+  position: absolute;
+  top: 50%;
+  left: 48px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.85;
+  line-height: 1;
+}
+
+/* When input focused or filled */
+.form-floating input:focus ~ label,
+.form-floating input:not(:placeholder-shown) ~ label {
+  top: 6px;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+/* === Animation Keyframes === */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes floatText {
+  from { transform: translateY(-52%); }
+  to { transform: translateY(-48%); }
+}
+
+/* === Card Styling === */
+.card {
+  position: relative;
+  z-index: 2;
+  width: 507px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(25px);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+  animation: fadeInUp 1.2s ease forwards;
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+  padding: 1rem;
+}
+
+.card:hover {
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.25);
+  transform: translateY(-5px);
+}
+
+/* === Header === */
+.card-header {
+  background: rgba(255, 255, 255, 0.1);
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-bottom: none;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+.card-header h4 {
+  margin: 0;
+  text-align: center;
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+/* === Floating Inputs === */
+.form-floating {
+  position: relative;
+  margin-bottom: 1.2rem;
+}
+
+.form-floating input.form-control {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  color: #141313;
+  padding-left: 45px;
+  height: 50px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.form-floating input.form-control:focus {
+  border-color: #ffffff;
+  outline: none;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* === Input Icons === */
+.form-floating .input-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  color: #0041f5;
+  opacity: 0.9;
+  pointer-events: none;
+  transition: transform 0.3s ease;
+}
+
+.form-floating input.form-control:focus ~ .input-icon {
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* === Button === */
+.btn-primary {
+  width: 100%;
+  border-radius: 50px;
+  font-weight: 600;
+  background: #1976d2;
+  border: none;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+  color: #fff;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover {
+  background: #1565c0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(21, 101, 192, 0.6);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* === Fade Animation === */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  :host {
+    justify-content: center;
+    padding-left: 0;
+  }
+
+  .card {
+    width: 90%;
+    margin: 0 15px;
+  }
+
+  .welcome-banner {
+    top: 20%;
+    right: auto;
+    left: 10%;
+    transform: none;
+    text-align: center;
+    align-items: center;
+  }
+
+  .welcome-banner h1.glow-text {
+    font-size: 1.8rem;
+  }
+
+  .welcome-banner .subtitle {
+    font-size: 1rem;
+  }
+}
